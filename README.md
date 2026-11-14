@@ -20,11 +20,19 @@
 
 | | |
 |---|---|
-| **Version** | **1.4.3** (28 October 2026) |
-| **Download** | [MCMITO_Setup_1.4.3.exe](https://github.com/McManus-C/McMito-releases/releases/latest), from the *Assets* list on the release page |
+| **Version** | **1.5.0** (14 November 2026) |
+| **Download** | [MCMITO_Setup_1.5.0.exe](https://github.com/McManus-C/McMito-releases/releases/latest), from the *Assets* list on the release page |
 | **DOI** | [10.5281/zenodo.21976705](https://doi.org/10.5281/zenodo.21976705) (all versions) |
 | **Website** | [www.mcmito.com](https://www.mcmito.com) |
 | **Contact / licence keys** | cmcman@essex.ac.uk |
+
+**What's new in 1.5.0**
+
+- **Occlusion timing: Constant, Varying or Manual.** Occlusions no longer all need the same length. Set durations for ranges of occlusions before auto-detect (for example 1–10 at 3 s and 11–15 at 5 s), or mark where each occlusion ends on the trace, for protocols timed to a target such as the high- and low-oxygen-availability protocol of Pilotto et al. (2022).
+- **Slope span.** With varying occlusions, fit each occlusion over its full duration or over a fixed length from onset.
+- **Reversible crop.** The full recording is kept behind a crop: widen it again or *Restore full recording*, also after reopening a saved session.
+- **Dark mode:** text in drop-down lists and other inputs is readable again.
+- **McMito Live recordings open in the timing they were recorded with,** so results for target-released or mixed-length Live sessions change from earlier versions; please re-run those analyses. With the default *Constant* timing every result is identical to 1.4.3 (algorithm version 2).
 
 **What's new in 1.4.3**
 
@@ -52,7 +60,7 @@
 
 Full history: [CHANGELOG](#changelog) below.
 
-> Already running **1.1.0**, **1.2.0** or **1.3.0**? Use *Settings → About → Check for updates* and the app will install 1.4.3 for you. Running **1.0.0a1**? That version predates the updater, so download and run the 1.4.3 installer once; it installs over the top and keeps your licence.
+> Already running **1.1.0** or later? Use *Settings → About → Check for updates* and the app will install 1.5.0 for you. Running **1.0.0a1**? That version predates the updater, so download and run the 1.5.0 installer once; it installs over the top and keeps your licence.
 
 ---
 
@@ -75,6 +83,7 @@ The whole pipeline runs locally on your machine. Your data never leave it.
 | **Manual marking** | Place, move and remove set anchors and occlusion markers by hand on full-resolution traces, with instant feedback. |
 | **Correction and calibration** | Blood flow correction by Ryan et al. (2012) Methods 1–3 or Beever et al. (2020), and physiological 0–100 % calibration, are built in. |
 | **Per-occlusion slopes** | mV̇O₂ extracted from each occlusion, with a choice of slope window (full included window, steepest sub-window or best-fit sub-window), and automatic exclusion of low-R² and negative-slope occlusions. |
+| **Occlusions of any length** | Constant, scheduled (per range of occlusions) or manually marked occlusion durations, with slopes over each occlusion's own duration or a fixed span from onset. |
 | **Recovery-curve fitting** | Mono-exponential fit of mV̇O₂ against time to *k* and *τ*, with standard errors and R² quality tiers, per set and combined. |
 | **Exercise and force analysis** | Exercise periods as markers (from your markers, a McMito Live protocol record, a fixed look-back or signal variance), NIRS response metrics per period, and force dose (time under load, impulse, % MVC, repetitions) with an exploratory dose–response fit for recordings with a force gauge. |
 | **Three data sources** | Artinis OxySoft exports (PortaMon, PortaLite, OxyMon), Train.Red FYER session exports, and recordings from [McMito Live](https://github.com/McManus-C/McMito-Live-releases), with automatic format detection and a common channel-mapping dialog. |
@@ -157,7 +166,7 @@ The analysis pipeline has been validated against synthetic NIRS recordings with 
 
 If you use MCMITO in your research, please cite the software (the DOI below covers every version; give the version you used in the brackets) together with the underlying method (and Beever et al., 2020, if you use Method 4 or the best-fit window):
 
-> McManus, C. (2026). *MCMITO: Near-infrared spectroscopy analysis of skeletal-muscle mitochondrial oxidative capacity* (Version 1.4.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21976705
+> McManus, C. (2026). *MCMITO: Near-infrared spectroscopy analysis of skeletal-muscle mitochondrial oxidative capacity* (Version 1.5.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21976705
 
 ---
 
@@ -169,7 +178,17 @@ MCMITO is intended for **research and educational use only and is not a medical 
 
 ## Changelog
 
-### 1.4.3 — 28 October 2026
+### 1.5.0 — 14 November 2026
+
+- New: occlusion timing modes in the Data Cleaning sidebar. *Constant* (as before), *Varying* (a schedule of durations and cycle periods for ranges of occlusions, all sets or per set, followed by auto-detect) and *Manual* (an end marker per occlusion, with *Pre-fill missing ends*, *Release* snap to the O2Hb minimum and range checks). Occlusion spans are shaded on the traces; Method 1 uses each occlusion's own window.
+- New: slope span on the Mitochondrial Oxidative Capacity tab (*Varying* / *Manual* timing): each occlusion's full duration, or a fixed length from onset with shorter occlusions excluded. Excel slope sheet columns `OcclusionEnd_s`, `OcclusionDuration_s`, `DurationSource`, `SlopeSpan`; timing mode in the Metadata sheet and the PDF methods.
+- New: reversible crop (*Restore full recording*; widen by cropping again); a saved session keeps the full recording (`working/uncropped.parquet`).
+- Changed: McMito Live recordings open in their recorded timing (*Manual* with the recorded releases for target-released occlusions; *Varying* for protocols with different planned lengths). Results for such recordings differ from earlier versions, which used one median duration.
+- Changed: the About tab cites the all-versions DOI.
+- Fixed: dark mode left drop-down lists and other inputs white with pale text after the framework's update to Dash 4.
+- Unchanged: algorithm version 2. With *Constant* timing results are identical to 1.4.3 (validation cohort, in-silico sweep and auto-detect checked).
+
+### 1.4.3 — 29 October 2026
 
 - Fixed: analysis settings (signal, min samples per slope and others) could revert to their defaults a few seconds after *Compute slopes*, and *Compute* then re-ran with the defaults. The page framework undid recent input changes whenever a display element failed to draw; that roll-back is now blocked.
 - New: a display element that fails to draw shows a notice and is logged to `%USERPROFILE%\.mcmito\frontend_errors.log`.
