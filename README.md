@@ -20,11 +20,16 @@
 
 | | |
 |---|---|
-| **Version** | **1.5.0** (14 November 2026) |
-| **Download** | [MCMITO_Setup_1.5.0.exe](https://github.com/McManus-C/McMito-releases/releases/latest), from the *Assets* list on the release page |
+| **Version** | **1.5.1** (14 December 2026) |
+| **Download** | [MCMITO_Setup_1.5.1.exe](https://github.com/McManus-C/McMito-releases/releases/latest), from the *Assets* list on the release page |
 | **DOI** | [10.5281/zenodo.21976705](https://doi.org/10.5281/zenodo.21976705) (all versions) |
 | **Website** | [www.mcmito.com](https://www.mcmito.com) |
 | **Contact / licence keys** | cmcman@essex.ac.uk |
+
+**What's new in 1.5.1**
+
+- **More OxySoft exports open.** Exports that give the channel names as column headers, with no legend, are now read; previously they stopped with "file structure not recognised". Files with a legend import exactly as before.
+- Algorithm version 2 (unchanged). Results are identical to 1.5.0.
 
 **What's new in 1.5.0**
 
@@ -60,7 +65,7 @@
 
 Full history: [CHANGELOG](#changelog) below.
 
-> Already running **1.1.0** or later? Use *Settings → About → Check for updates* and the app will install 1.5.0 for you. Running **1.0.0a1**? That version predates the updater, so download and run the 1.5.0 installer once; it installs over the top and keeps your licence.
+> Already running **1.1.0** or later? Use *Settings → About → Check for updates* and the app will install 1.5.1 for you. Running **1.0.0a1**? That version predates the updater, so download and run the 1.5.1 installer once; it installs over the top and keeps your licence.
 
 ---
 
@@ -166,7 +171,7 @@ The analysis pipeline has been validated against synthetic NIRS recordings with 
 
 If you use MCMITO in your research, please cite the software (the DOI below covers every version; give the version you used in the brackets) together with the underlying method (and Beever et al., 2020, if you use Method 4 or the best-fit window):
 
-> McManus, C. (2026). *MCMITO: Near-infrared spectroscopy analysis of skeletal-muscle mitochondrial oxidative capacity* (Version 1.5.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21976705
+> McManus, C. (2026). *MCMITO: Near-infrared spectroscopy analysis of skeletal-muscle mitochondrial oxidative capacity* (Version 1.5.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21976705
 
 ---
 
@@ -177,6 +182,12 @@ MCMITO is **proprietary, licensed software** provided under an End-User Licence 
 MCMITO is intended for **research and educational use only and is not a medical device**. It is not for the diagnosis, prevention, monitoring, prediction, prognosis, treatment or alleviation of disease, and it has not been assessed by the MHRA or any other regulatory authority. You are responsible for independently validating any results you rely on.
 
 ## Changelog
+
+### 1.5.1 — 14 December 2026
+
+- Fixed: Artinis OxySoft exports without a legend block (channel names given as a column-header row under `Data:`) were rejected with "file structure not recognised". They now import, and the mapping dialog notes that the names came from the header row. Only files that identify themselves as OxySoft exports and have a `(Sample number)` column take this path.
+- Changed: the "file structure not recognised" message says what was looked for.
+- Unchanged: algorithm version 2. Files with a legend take the same path as before; legacy exports re-import identically to 1.5.0.
 
 ### 1.5.0 — 14 November 2026
 
